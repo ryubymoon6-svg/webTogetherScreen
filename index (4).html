@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TogetherScreen — Dampingi Hari Ini, Lindungi Masa Depannya</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Serif) & Plus Jakarta Sans (Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FAF9F6',
+            surface: '#FFFFFF',
+            borderSubtle: '#E5E2DC',
+            charcoal: '#222222',
+            mutedText: '#5A5854',
+            tealSoft: '#88C9C2',
+            tealDeep: '#5BA8A0',
+            tealBg: '#EDF7F6',
+            pinkSoft: '#E07A96',
+            pinkDeep: '#D46A87',
+            pinkBg: '#FDF2F5',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #222222;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .editorial-hero-bg {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(224, 122, 150, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(136, 201, 194, 0.24) 0%, transparent 50%),
+        linear-gradient(135deg, #F5F2EC 0%, #FAF9F6 50%, #F0F6F5 100%);
+    }
+
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-panel {
+      animation: panelFadeIn 0.35s ease-out forwards;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #FAF9F6; }
+    ::-webkit-scrollbar-thumb { background: #D5D0C7; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #5BA8A0; }
+  </style>
+</head>
+<body class="antialiased selection:bg-tealSoft/30 selection:text-charcoal min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-canvas/95 backdrop-blur-md border-b border-borderSubtle">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 group focus:outline-none text-left">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden bg-[#B8DED9] border border-borderSubtle/70 shrink-0 flex items-center justify-center shadow-sm">
+            <img
+              src="logo.jpeg"
+              alt="TogetherScreen Logo"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hidden w-full h-full items-center justify-center text-tealDeep font-serif font-bold text-lg bg-tealBg">
+              TS
+            </div>
+          </div>
+          <div class="leading-tight">
+            <div class="font-serif font-bold text-xl sm:text-2xl tracking-tight text-charcoal group-hover:text-tealDeep transition-colors">
+              TogetherScreen
+            </div>
+            <div class="text-[10px] sm:text-[11px] font-medium text-mutedText tracking-wide">
+              Dampingi Hari Ini, Lindungi Masa Depannya
+            </div>
+          </div>
+        </button>
+
+        <nav class="hidden lg:flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-mutedText">
+          <button type="button" onclick="navigateTo('home')" class="nav-link px-3 py-2 rounded-full hover:text-tealDeep transition-colors">Beranda</button>
+          <button type="button" onclick="navigateTo('kenali')" class="nav-link px-3 py-2 rounded-full hover:text-tealDeep transition-colors">Materi</button>
+          <button type="button" onclick="navigateTo('suami-peduli')" class="nav-link px-3 py-2 rounded-full hover:text-pinkDeep transition-colors">3A</button>
+          <button type="button" onclick="navigateTo('mitos-fakta')" class="nav-link px-3 py-2 rounded-full hover:text-tealDeep transition-colors">Mitos/Fakta</button>
+          <button type="button" onclick="navigateTo('challenge')" class="nav-link px-3 py-2 rounded-full hover:text-pinkDeep transition-colors">Challenge</button>
+          <button type="button" onclick="navigateTo('posttest')" class="nav-link px-3 py-2 rounded-full hover:text-tealDeep transition-colors">Posttest</button>
+          <button type="button" onclick="navigateTo('pustaka')" class="nav-link px-3 py-2 rounded-full hover:text-charcoal transition-colors">Pustaka</button>
+          <button type="button" onclick="navigateTo('konsultasi')" class="ml-2 px-4 py-2.5 rounded-full bg-tealDeep text-white hover:bg-charcoal transition-colors">
+            <i class="fa-solid fa-phone-volume mr-1.5"></i> Konsul
+          </button>
+        </nav>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" class="lg:hidden p-2.5 rounded-lg border border-borderSubtle text-charcoal hover:bg-white transition-colors">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-borderSubtle px-4 pt-2 pb-5 space-y-1 shadow-sm max-h-[80vh] overflow-y-auto">
+      <button type="button" onclick="navigateTo('home')" class="w-full text-left py-2.5 px-3 rounded-lg text-sm font-semibold text-charcoal hover:bg-canvas">🏠 Beranda (11 Fitur)</button>
+      <button type="button" onclick="navigateTo('kenali')" class="w-full text-left py-2.5 px-3 rounded-lg text-sm font-medium text-charcoal hover:bg-tealBg">1. Kenali Kanker Serviks</button>
+      <button type="button" onclick="navigateTo('deteksi')" class="w-full text-left py-2.5 px-3 rounded-lg text-sm font-medium text-charcoal hover:bg-pinkBg">2. Deteksi Dini (IVA / Pap Smear)</button>
+      <button type="button" onclick="navigateTo('vaksin')" class="w-full text-left py-2.5 px-3 rounded-lg text-sm font-medium text-charcoal hover:bg-tealBg">3. Materi Vaksinasi HPV</button>
+      <button type="button" onclick="navigateTo('suami-peduli')" class="w-full text-left py-2.5 px-3 rounded-lg text-sm font-medium text-charcoal hover:bg-pinkBg">4. Peran Pasangan (SUAMI PEDULI 3A)</button>
+      <button type="button" onclick="navigateTo('mitos-fakta')" class="w-full text-left py-2.5 px-3 rounded-lg text-sm font-medium text-charcoal hover:bg-tealBg">5. Kuis Mitos atau Fakta</button>
+      <button type="button" onclick="navigateTo('video-ai')" class="w-full text-left py-2.5 px-3 rounded-lg text-sm font-medium text-charcoal hover:bg-pinkBg">6. Video Edukasi AI</button>
+      <button type="button" onclick="navigateTo('challenge')" class="w-full text-left py-2.5 px-3 rounded-lg text-sm font-medium text-charcoal hover:bg-tealBg">7. Couple Challenge (7 Hari)</button>
+      <button type="button" onclick="navigateTo('faskes')" class="w-full text-left py-2.5 px-3 rounded-lg text-sm font-medium text-charcoal hover:bg-pinkBg">8. Faskes yang Bisa Diakses</button>
+      <button type="button" onclick="navigateTo('kalender')" class="w-full text-left py-2.5 px-3 rounded-lg text-sm font-medium text-charcoal hover:bg-tealBg">9. Kalender Reproduksi &amp; Berita</button>
+      <button type="button" onclick="navigateTo('posttest')" class="w-full text-left py-2.5 px-3 rounded-lg text-sm font-medium text-charcoal hover:bg-pinkBg">10. Posttest &amp; Sertifikat</button>
+      <button type="button" onclick="navigateTo('konsultasi')" class="w-full text-left py-2.5 px-3 rounded-lg text-sm font-semibold text-white bg-tealDeep mt-1">11. Contact Person (Konsultasi)</button>
+      <button type="button" onclick="navigateTo('pustaka')" class="w-full text-left py-2.5 px-3 rounded-lg text-sm font-medium text-mutedText hover:bg-canvas border-t border-borderSubtle mt-2 pt-3">📚 Daftar Pustaka &amp; Referensi</button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT (SPA PANELS) ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- VIEW 0: BERANDA -->
+    <section id="view-home" class="app-view animate-panel">
+      <div class="editorial-hero-bg relative rounded-2xl border border-borderSubtle overflow-hidden py-12 sm:py-16 px-6 sm:px-12 text-center shadow-sm mb-12">
+        <div class="hidden sm:block absolute -left-16 -top-16 w-56 h-56 rounded-full border border-pinkSoft/25 pointer-events-none"></div>
+        <div class="hidden sm:block absolute -right-12 -bottom-16 w-64 h-64 rounded-full border border-tealSoft/30 pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-borderSubtle text-[11px] font-bold uppercase tracking-[0.2em] text-tealDeep mb-5">
+            <i class="fa-solid fa-heart text-pinkDeep"></i> Edukasi Kesehatan Berbasis Keluarga
+          </div>
+          <h1 class="font-serif text-3xl sm:text-4xl lg:text-[44px] font-semibold text-charcoal leading-tight mb-3">
+            Dampingi Hari Ini,<br class="hidden sm:inline" /> Lindungi Masa Depannya
+          </h1>
+          <p class="font-serif italic text-base sm:text-lg text-pinkDeep mb-5">
+            — Bersama Mencegah Kanker Serviks —
+          </p>
+          <p class="text-sm sm:text-base text-mutedText leading-relaxed max-w-2xl mx-auto mb-7">
+            Pilih salah satu dari <strong>11 fitur interaktif</strong> di bawah ini untuk membuka materi edukasi, kuis, tantangan pasangan, kalkulator siklus reproduksi, maupun layanan konsultasi.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button type="button" onclick="navigateTo('kenali')" class="px-6 py-3 rounded-full bg-tealDeep text-white text-xs sm:text-sm font-semibold hover:bg-charcoal transition-colors shadow-sm">
+              Mulai Belajar Sekarang
+            </button>
+            <button type="button" onclick="navigateTo('pustaka')" class="px-6 py-3 rounded-full bg-white text-charcoal border border-borderSubtle text-xs sm:text-sm font-semibold hover:border-pinkSoft hover:text-pinkDeep transition-colors">
+              Lihat Daftar Pustaka
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.22em] text-pinkDeep">Menu Utama</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">11 Fitur Edukasi &amp; Layanan</h2>
+        </div>
+        <p class="text-xs text-mutedText">Klik kartu untuk membuka materi</p>
+      </div>
+
+      <div id="features-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 p-4 sm:p-6 rounded-3xl border border-borderSubtle/60 bg-cover bg-center" style="background-image: linear-gradient(rgba(250,249,246,0.78), rgba(250,249,246,0.88)), url('assets/background-11-fitur.png');"></div>
+
+      <div class="mt-10 rounded-xl bg-white border border-borderSubtle p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mutedText">
+        <div>
+          <strong class="text-charcoal">Berbasis Riset Ilmiah:</strong> Nadhiroh &amp; Adyani (2026) — <em>Nursing Sciences Journal Vol. 10 No. 2</em>, Kemenkes RI (2023), WHO (2024), &amp; GLOBOCAN (2023).
+        </div>
+        <button type="button" onclick="navigateTo('pustaka')" class="shrink-0 font-semibold text-tealDeep hover:underline">
+          Daftar Pustaka Lengkap →
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 1: KENALI KANKER SERVIKS -->
+    <section id="view-kenali" class="app-view hidden animate-panel">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-borderSubtle text-xs font-semibold text-charcoal hover:border-tealDeep hover:text-tealDeep transition-colors">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+        </button>
+        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-tealDeep">Fitur 1 dari 11</span>
+      </div>
+      <div class="bg-white rounded-2xl border border-borderSubtle p-6 sm:p-10 shadow-sm space-y-8">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-pinkDeep">Modul Edukasi Utama</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal mt-1">Kenali Kanker Serviks</h2>
+          <p class="text-sm text-mutedText mt-2 leading-relaxed">
+            Kanker serviks terjadi ketika sel-sel pada leher rahim mengalami perubahan abnormal dan tumbuh tidak terkendali. Mayoritas kasus dipicu infeksi persisten <em>Human Papillomavirus</em> (HPV) risiko tinggi, terutama tipe 16 dan 18.
+          </p>
+        </div>
+
+        <div class="max-w-3xl mx-auto overflow-hidden rounded-2xl border border-tealSoft/50 bg-canvas p-4 sm:p-6 shadow-sm">
+          <div class="overflow-hidden rounded-xl bg-white">
+            <img
+              src="animasi-serviks.gif"
+              alt="Animasi 3D anatomi serviks dan perubahan sel akibat HPV"
+              class="w-full h-auto object-cover transition-transform duration-700 ease-in-out hover:scale-105"
+              onerror="this.parentElement.innerHTML='<div class='p-10 text-center text-mutedText text-sm'><i class='fa-solid fa-image text-3xl text-tealSoft mb-2 block'></i>Simpan file <strong>animasi-serviks.gif</strong> satu folder dengan <strong>index.html</strong> untuk menampilkan animasi 3D anatomi serviks.</div>';"
+            />
+          </div>
+          <p class="mt-3 text-center text-xs text-mutedText">
+            <strong>Gambar 1.</strong> Animasi 3D anatomi rahim dan serviks serta gambaran perubahan sel sehat menjadi lesi prakanker akibat infeksi HPV (terutama tipe 16 &amp; 18).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl bg-tealBg/60 border border-tealSoft/40 p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-tealDeep mb-1.5">Penyebab Utama</div>
+            <p class="text-xs sm:text-sm text-charcoal leading-relaxed">Infeksi HPV risiko tinggi persisten (tipe 16 &amp; 18). Proses dari sel sehat ke lesi prakanker umumnya berlangsung bertahun-tahun sehingga dapat dicegah.</p>
+          </div>
+          <div class="rounded-xl bg-pinkBg/70 border border-pinkSoft/40 p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-pinkDeep mb-1.5">Faktor Risiko</div>
+            <p class="text-xs sm:text-sm text-charcoal leading-relaxed">Belum skrining rutin, paparan asap rokok, imunitas menurun, riwayat IMS, serta akses layanan kesehatan yang terbatas.</p>
+          </div>
+          <div class="rounded-xl bg-canvas border border-borderSubtle p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-charcoal mb-1.5">Gejala yang Perlu Diwaspadai</div>
+            <p class="text-xs sm:text-sm text-charcoal leading-relaxed">Stadium awal sering tanpa nyeri. Waspadai perdarahan di luar haid/setelah berhubungan, keputihan berbau/berubah warna, atau nyeri panggul.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: DETEKSI DINI -->
+    <section id="view-deteksi" class="app-view hidden animate-panel">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-borderSubtle text-xs font-semibold text-charcoal hover:border-tealDeep hover:text-tealDeep transition-colors">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+        </button>
+        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-pinkDeep">Fitur 2 dari 11</span>
+      </div>
+      <div class="bg-white rounded-2xl border border-borderSubtle p-6 sm:p-10 shadow-sm space-y-6">
+        <div>
+          <h2 class="font-serif text-3xl font-semibold text-charcoal mb-2">Deteksi Dini (IVA, Pap Smear &amp; HPV DNA)</h2>
+          <p class="text-sm text-mutedText leading-relaxed">
+            Deteksi dini bertujuan menemukan perubahan sel prakanker sejak awal agar dapat ditangani sebelum berkembang menjadi kanker serviks.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-2xl border border-tealSoft/50 bg-tealBg/40 p-5 space-y-2">
+            <h3 class="font-serif text-xl font-semibold text-charcoal">Tes IVA</h3>
+            <p class="text-xs sm:text-sm text-mutedText leading-relaxed">Inspeksi Visual Asam Asetat menggunakan larutan asam asetat encer. Praktis, tersedia di Puskesmas, dan hasilnya langsung diketahui.</p>
+          </div>
+          <div class="rounded-2xl border border-pinkSoft/50 bg-pinkBg/40 p-5 space-y-2">
+            <h3 class="font-serif text-xl font-semibold text-charcoal">Pap Smear</h3>
+            <p class="text-xs sm:text-sm text-mutedText leading-relaxed">Pengambilan usapan sel leher rahim untuk diperiksa di laboratorium sitologi guna mendeteksi kelainan sel.</p>
+          </div>
+          <div class="rounded-2xl border border-borderSubtle bg-canvas p-5 space-y-2">
+            <h3 class="font-serif text-xl font-semibold text-charcoal">Tes HPV DNA</h3>
+            <p class="text-xs sm:text-sm text-mutedText leading-relaxed">Mendeteksi materi genetik HPV risiko tinggi secara molekuler dengan sensitivitas tinggi.</p>
+          </div>
+        </div>
+        <div class="rounded-xl bg-canvas border border-borderSubtle p-5 text-xs sm:text-sm text-mutedText">
+          <strong class="text-charcoal">Persiapan Pemeriksaan:</strong> Lakukan saat tidak sedang haid, hindari hubungan seksual/bilas vagina 24–48 jam sebelumnya (sesuai arahan petugas), dan bawa identitas/JKN bila diperlukan.
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: VAKSINASI HPV -->
+    <section id="view-vaksin" class="app-view hidden animate-panel">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-borderSubtle text-xs font-semibold text-charcoal hover:border-tealDeep hover:text-tealDeep transition-colors">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+        </button>
+        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-tealDeep">Fitur 3 dari 11</span>
+      </div>
+      <div class="bg-white rounded-2xl border border-borderSubtle p-6 sm:p-10 shadow-sm space-y-6">
+        <div>
+          <h2 class="font-serif text-3xl font-semibold text-charcoal mb-2">Materi Vaksinasi HPV</h2>
+          <p class="text-sm text-mutedText leading-relaxed">
+            Vaksinasi HPV melatih sistem imun untuk mengenali dan mencegah infeksi tipe HPV risiko tinggi. Di Indonesia, imunisasi HPV terintegrasi dalam program nasional untuk perlindungan jangka panjang.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="rounded-2xl border border-borderSubtle bg-canvas p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-tealDeep mb-1">Jadwal Umum</div>
+            <ul class="text-xs sm:text-sm text-charcoal space-y-2 list-disc list-inside">
+              <li><strong>Usia 9–14 tahun:</strong> Umumnya 2 dosis (sesuai pedoman/program).</li>
+              <li><strong>Usia ≥ 15 tahun:</strong> Umumnya 3 dosis sesuai jadwal dokter.</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-borderSubtle bg-canvas p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-pinkDeep mb-1">Catatan Penting</div>
+            <p class="text-xs sm:text-sm text-charcoal leading-relaxed">
+              Vaksinasi HPV <strong>tidak menggantikan</strong> skrining IVA atau Pap smear rutin karena vaksin tidak mencakup 100% seluruh subtipe HPV.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SUAMI PEDULI (3A) -->
+    <section id="view-suami-peduli" class="app-view hidden animate-panel">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-borderSubtle text-xs font-semibold text-charcoal hover:border-tealDeep hover:text-tealDeep transition-colors">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+        </button>
+        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-pinkDeep">Fitur 4 dari 11</span>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-borderSubtle p-6 sm:p-10 shadow-sm space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-borderSubtle pb-6">
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-pinkBg text-pinkDeep text-[11px] font-bold uppercase tracking-widest">
+              Dukungan Pasangan
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal">SUAMI PEDULI (3A)</h2>
+            <p class="text-sm text-mutedText max-w-2xl leading-relaxed">
+              Pendekatan pendampingan suami dalam pencegahan kanker serviks melalui tiga pilar praktis: <strong>Ajak</strong>, <strong>Antar</strong>, dan <strong>Apresiasi</strong>. Dukungan suami membantu menurunkan rasa cemas, mempermudah akses layanan, dan menjaga konsistensi deteksi dini istri.
+            </p>
+          </div>
+          <div class="rounded-xl bg-tealBg border border-tealSoft/60 px-4 py-3 text-xs shrink-0">
+            <div class="font-bold text-tealDeep uppercase tracking-wider">Rujukan Bukti</div>
+            <div class="text-charcoal font-semibold mt-0.5">NSJ 2026 · PR = 7,1</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="rounded-2xl border border-tealSoft/60 bg-tealBg/40 p-6 space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-tealDeep text-white font-serif font-bold text-lg flex items-center justify-center">1</span>
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-widest text-tealDeep">Pilar Pertama</div>
+                <h3 class="font-serif text-2xl font-semibold text-charcoal">Ajak</h3>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-charcoal leading-relaxed">
+              Memulai percakapan terbuka, empatik, dan bebas stigma mengenai pentingnya tes IVA, Pap smear, atau vaksinasi HPV.
+            </p>
+            <ul class="text-xs text-mutedText space-y-1.5 list-disc list-inside">
+              <li>Diskusikan waktu skrining saat tidak haid.</li>
+              <li>Sepakati target jadwal di kalender bersama.</li>
+              <li>Dengarkan kekhawatiran istri tanpa menyalahkan.</li>
+            </ul>
+          </article>
+
+          <article class="rounded-2xl border border-pinkSoft/60 bg-pinkBg/45 p-6 space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-pinkDeep text-white font-serif font-bold text-lg flex items-center justify-center">2</span>
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-widest text-pinkDeep">Pilar Kedua</div>
+                <h3 class="font-serif text-2xl font-semibold text-charcoal">Antar</h3>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-charcoal leading-relaxed">
+              Memberikan dukungan logistik dan kehadiran fisik agar proses pemeriksaan terasa lebih aman dan ringan.
+            </p>
+            <ul class="text-xs text-mutedText space-y-1.5 list-disc list-inside">
+              <li>Mengantar ke Puskesmas/klinik &amp; menyiapkan transportasi.</li>
+              <li>Membantu mengurus administrasi/registrasi.</li>
+              <li>Menjaga anak atau mengatur tugas rumah saat istri diperiksa.</li>
+            </ul>
+          </article>
+
+          <article class="rounded-2xl border border-borderSubtle bg-canvas p-6 space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-charcoal text-white font-serif font-bold text-lg flex items-center justify-center">3</span>
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-widest text-mutedText">Pilar Ketiga</div>
+                <h3 class="font-serif text-2xl font-semibold text-charcoal">Apresiasi</h3>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-charcoal leading-relaxed">
+              Menghargai keberanian dan komitmen istri, sekaligus mendampingi tindak lanjut hasil pemeriksaan secara tenang.
+            </p>
+            <ul class="text-xs text-mutedText space-y-1.5 list-disc list-inside">
+              <li>Memberi pujian tulus setelah skrining selesai.</li>
+              <li>Mendampingi saat konsultasi hasil/rujukan.</li>
+              <li>Menjaga pola hidup sehat bersama di rumah.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="rounded-2xl border border-borderSubtle bg-canvas p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-serif text-xl font-semibold text-charcoal">Checklist Praktik 3A Pasangan</h3>
+              <p class="text-xs text-mutedText">Tandai langkah yang sudah dilakukan bersama.</p>
+            </div>
+            <span id="a3-progress-badge" class="px-3.5 py-1.5 rounded-full bg-white border border-borderSubtle text-xs font-bold text-tealDeep">0 / 6 Terpenuhi</span>
+          </div>
+          <div id="a3-checklist" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-borderSubtle cursor-pointer">
+              <input type="checkbox" class="a3-check mt-1 accent-tealDeep" />
+              <span><strong>Ajak:</strong> Membahas jadwal IVA/Pap smear secara santai berdua.</span>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-borderSubtle cursor-pointer">
+              <input type="checkbox" class="a3-check mt-1 accent-tealDeep" />
+              <span><strong>Ajak:</strong> Menyiapkan daftar pertanyaan untuk bidan/dokter.</span>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-borderSubtle cursor-pointer">
+              <input type="checkbox" class="a3-check mt-1 accent-pinkDeep" />
+              <span><strong>Antar:</strong> Mengatur waktu kerja/transportasi ke faskes.</span>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-borderSubtle cursor-pointer">
+              <input type="checkbox" class="a3-check mt-1 accent-pinkDeep" />
+              <span><strong>Antar:</strong> Mendampingi registrasi dan mengasuh anak sementara.</span>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-borderSubtle cursor-pointer">
+              <input type="checkbox" class="a3-check mt-1 accent-charcoal" />
+              <span><strong>Apresiasi:</strong> Memberi dukungan emosional setelah pemeriksaan.</span>
+            </label>
+            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-borderSubtle cursor-pointer">
+              <input type="checkbox" class="a3-check mt-1 accent-charcoal" />
+              <span><strong>Apresiasi:</strong> Mencatat jadwal kontrol/skrining berikutnya.</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: MITOS ATAU FAKTA -->
+    <section id="view-mitos-fakta" class="app-view hidden animate-panel">
+      <div class="mb-6"><button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-borderSubtle text-xs font-semibold text-charcoal"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</button></div>
+      <div class="max-w-2xl mx-auto bg-white rounded-2xl border border-borderSubtle p-6 sm:p-10 shadow-sm space-y-6">
+        <div class="flex items-center justify-between gap-4 border-b border-borderSubtle pb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-pinkDeep">Kuis Interaktif</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal mt-0.5">Mitos atau Fakta?</h2>
+          </div>
+          <div id="myth-fact-score-badge" class="px-4 py-2 rounded-full bg-tealBg text-tealDeep text-xs font-bold shrink-0">Skor: 0 / 6</div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-[11px] font-semibold text-mutedText">
+            <span id="mf-progress-label">Pertanyaan 1 dari 6</span>
+            <span id="mf-percent-label">0% selesai</span>
+          </div>
+          <div class="w-full h-2 bg-canvas border border-borderSubtle rounded-full overflow-hidden">
+            <div id="mf-progress-bar" class="h-full bg-gradient-to-r from-pinkSoft to-tealDeep transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div id="mf-card-container" class="bg-canvas rounded-2xl border border-borderSubtle p-6 sm:p-8 text-center min-h-[260px] flex flex-col justify-between animate-panel"></div>
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" id="mf-prev-btn" class="px-4 py-2 rounded-full border border-borderSubtle bg-white text-xs font-semibold text-charcoal hover:bg-canvas disabled:opacity-40 disabled:cursor-not-allowed"><i class="fa-solid fa-arrow-left mr-1"></i> Sebelumnya</button>
+          <button type="button" id="reset-mf-btn" class="text-xs text-mutedText hover:text-pinkDeep underline">Ulangi Kuis</button>
+          <button type="button" id="mf-next-btn" class="px-5 py-2 rounded-full bg-tealDeep text-white text-xs font-semibold hover:bg-charcoal transition-colors disabled:opacity-40 disabled:cursor-not-allowed">Lanjut <i class="fa-solid fa-arrow-right ml-1"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: VIDEO EDUKASI -->
+    <section id="view-video-ai" class="app-view hidden animate-panel">
+      <div class="mb-6"><button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-borderSubtle text-xs font-semibold text-charcoal"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</button></div>
+      <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-borderSubtle p-6 sm:p-10 shadow-sm space-y-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal text-center">Video Edukasi: Skrining &amp; Vaksinasi HPV</h2>
+        <div class="overflow-hidden rounded-2xl border border-borderSubtle bg-black shadow-sm">
+          <video id="edu-video-player" controls playsinline preload="metadata" class="w-full aspect-video rounded-2xl bg-black">
+            <source src="video-edukasi-skrining.mp4.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 7: COUPLE CHALLENGE -->
+    <section id="view-challenge" class="app-view hidden animate-panel">
+      <div class="mb-6"><button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-borderSubtle text-xs font-semibold text-charcoal"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</button></div>
+      <div class="max-w-2xl mx-auto bg-white rounded-2xl border border-borderSubtle p-6 sm:p-10 shadow-sm space-y-6">
+        <div class="flex items-center justify-between gap-4 border-b border-borderSubtle pb-4">
+          <div>
+            <span id="ch-set-label" class="text-[11px] font-bold uppercase tracking-[0.2em] text-pinkDeep">Paket 1: Komunikasi &amp; Aksi Awal</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal mt-0.5">Couple Challenge</h2>
+          </div>
+          <div class="px-4 py-2 rounded-full bg-tealBg text-tealDeep text-xs font-bold shrink-0"><span id="challenge-count">0</span> / 7 Selesai</div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-[11px] font-semibold text-mutedText">
+            <span id="ch-progress-label">Hari 1 dari 7</span>
+            <span id="ch-percent-label">0% selesai</span>
+          </div>
+          <div class="w-full h-2 bg-canvas border border-borderSubtle rounded-full overflow-hidden">
+            <div id="challenge-bar" class="h-full bg-gradient-to-r from-pinkSoft to-tealDeep transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div id="ch-card-container" class="bg-canvas rounded-2xl border border-borderSubtle p-6 sm:p-8 text-center min-h-[240px] flex flex-col justify-between animate-panel"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button type="button" id="ch-prev-btn" class="px-4 py-2 rounded-full border border-borderSubtle bg-white text-xs font-semibold text-charcoal hover:bg-canvas disabled:opacity-40 disabled:cursor-not-allowed"><i class="fa-solid fa-arrow-left mr-1"></i> Sebelumnya</button>
+          <button type="button" id="ch-shuffle-btn" class="text-xs font-semibold text-pinkDeep hover:underline"><i class="fa-solid fa-rotate mr-1"></i> Reset &amp; Ganti Tantangan Lain</button>
+          <button type="button" id="ch-next-btn" class="px-5 py-2 rounded-full bg-tealDeep text-white text-xs font-semibold hover:bg-charcoal transition-colors disabled:opacity-40 disabled:cursor-not-allowed">Lanjut <i class="fa-solid fa-arrow-right ml-1"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 8: FASKES -->
+    <section id="view-faskes" class="app-view hidden animate-panel">
+      <div class="mb-6"><button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-borderSubtle text-xs font-semibold text-charcoal"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</button></div>
+      <div class="bg-white rounded-2xl border border-borderSubtle p-6 sm:p-10 shadow-sm space-y-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <h2 class="font-serif text-3xl font-semibold text-charcoal">Fasilitas Kesehatan (Faskes)</h2>
+          <div class="flex flex-wrap gap-2">
+            <input type="text" id="faskes-search" placeholder="Cari faskes / layanan..." class="px-4 py-2 rounded-full border border-borderSubtle bg-canvas text-xs sm:text-sm focus:outline-none focus:border-tealDeep w-full sm:w-56" />
+            <select id="faskes-region" class="px-4 py-2 rounded-full border border-borderSubtle bg-canvas text-xs sm:text-sm focus:outline-none focus:border-tealDeep">
+              <option value="all">Semua Wilayah</option>
+              <option value="Surabaya">Surabaya</option>
+              <option value="Semarang">Semarang</option>
+              <option value="Nasional">Layanan Nasional</option>
+            </select>
+          </div>
+        </div>
+        <div id="faskes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 9: KALENDER REPRODUKSI -->
+    <section id="view-kalender" class="app-view hidden animate-panel">
+      <div class="mb-6"><button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-borderSubtle text-xs font-semibold text-charcoal"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</button></div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-borderSubtle p-6 sm:p-8 shadow-sm">
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal mb-4">Kalender Reproduksi</h2>
+          <form id="cycle-form" class="space-y-4">
+            <div>
+              <label for="hpht-date" class="block text-xs font-semibold text-charcoal mb-1.5">Hari Pertama Haid Terakhir (HPHT)</label>
+              <input type="date" id="hpht-date" required class="w-full px-4 py-2.5 rounded-xl border border-borderSubtle bg-canvas text-sm focus:outline-none focus:border-tealDeep" />
+            </div>
+            <div>
+              <label for="cycle-length" class="block text-xs font-semibold text-charcoal mb-1.5">Rata-rata Lama Siklus (hari)</label>
+              <input type="number" id="cycle-length" min="21" max="35" value="28" required class="w-full px-4 py-2.5 rounded-xl border border-borderSubtle bg-canvas text-sm focus:outline-none focus:border-tealDeep" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-tealDeep text-white text-sm font-semibold hover:bg-charcoal transition-colors">Hitung Jadwal Terbaik</button>
+          </form>
+          <div id="cycle-result" class="hidden mt-6 space-y-3 animate-panel">
+            <div class="rounded-xl bg-tealBg border border-tealSoft/50 p-4">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-tealDeep">Rekomendasi Skrining IVA / Pap Smear</div>
+              <div id="res-screening" class="font-serif text-lg font-semibold text-charcoal mt-0.5">-</div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-pinkBg border border-pinkSoft/50 p-3.5">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-pinkDeep">Haid Berikutnya</div>
+                <div id="res-next-period" class="text-sm font-semibold text-charcoal mt-0.5">-</div>
+              </div>
+              <div class="rounded-xl bg-canvas border border-borderSubtle p-3.5">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-mutedText">Masa Subur</div>
+                <div id="res-fertile" class="text-sm font-semibold text-charcoal mt-0.5">-</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-6 space-y-4">
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">Tautan Berita Terkini</h2>
+          <a href="https://www.kemkes.go.id/eng/national-cervical-cancer-elimination-plan-for-indonesia-2023-2030" target="_blank" rel="noopener noreferrer" class="block bg-white rounded-2xl border border-borderSubtle p-5 hover:border-tealDeep transition-all shadow-sm">
+            <h3 class="font-serif text-lg font-semibold text-charcoal">Rencana Aksi Nasional Eliminasi Kanker Serviks 2023–2030</h3>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 10: POSTTEST -->
+    <section id="view-posttest" class="app-view hidden animate-panel">
+      <div class="mb-6"><button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-borderSubtle text-xs font-semibold text-charcoal"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</button></div>
+      <div class="max-w-2xl mx-auto bg-white rounded-2xl border border-borderSubtle p-6 sm:p-10 shadow-sm space-y-6">
+        <div class="flex items-center justify-between gap-4 border-b border-borderSubtle pb-4">
+          <div>
+            <span id="pt-set-label" class="text-[11px] font-bold uppercase tracking-[0.2em] text-tealDeep">Paket Soal A</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal mt-0.5">Posttest Evaluasi</h2>
+          </div>
+          <span id="pt-answered-badge" class="px-3.5 py-1.5 rounded-full bg-pinkBg text-pinkDeep text-xs font-bold shrink-0">0 / 5 Terjawab</span>
+        </div>
+        <div id="pt-progress-wrap" class="w-full h-2 bg-canvas border border-borderSubtle rounded-full overflow-hidden">
+          <div id="pt-progress-bar" class="h-full bg-gradient-to-r from-tealDeep to-pinkSoft transition-all duration-300" style="width: 20%;"></div>
+        </div>
+        <div id="pt-card-container" class="bg-canvas rounded-2xl border border-borderSubtle p-6 sm:p-8 min-h-[260px] flex flex-col justify-between animate-panel"></div>
+        <div id="pt-nav-row" class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button type="button" id="pt-prev-btn" class="px-4 py-2 rounded-full border border-borderSubtle bg-white text-xs font-semibold text-charcoal hover:bg-canvas disabled:opacity-40 disabled:cursor-not-allowed"><i class="fa-solid fa-arrow-left mr-1"></i> Sebelumnya</button>
+          <button type="button" id="pt-reset-btn" class="text-xs font-semibold text-pinkDeep hover:underline"><i class="fa-solid fa-rotate mr-1"></i> Reset &amp; Ganti Soal Lain</button>
+          <button type="button" id="pt-next-btn" class="px-5 py-2 rounded-full bg-tealDeep text-white text-xs font-semibold hover:bg-charcoal transition-colors">Lanjut <i class="fa-solid fa-arrow-right ml-1"></i></button>
+        </div>
+        <div id="quiz-result" class="hidden rounded-2xl bg-canvas border border-tealSoft/60 p-6 text-center animate-panel">
+          <div id="quiz-score-text" class="font-serif text-4xl font-bold text-charcoal mb-2">0 / 100</div>
+          <p id="quiz-feedback-msg" class="text-sm text-mutedText mb-4"></p>
+          <div id="quiz-certificate" class="hidden mt-4 rounded-2xl border-2 border-tealSoft bg-white p-6 text-center">
+            <input id="cert-name-input" type="text" placeholder="Ketik Nama Lengkap Anda" class="text-center font-serif text-lg font-semibold text-charcoal bg-canvas border-b-2 border-pinkSoft px-4 py-1.5 w-full max-w-xs mb-3" />
+            <div class="text-xs text-mutedText">Skor: <strong id="cert-score-val">0</strong>/100 · <span id="cert-date-val"></span></div>
+            <div class="mt-4 flex flex-wrap justify-center gap-3">
+              <button type="button" onclick="downloadCertificate()" class="px-5 py-2.5 rounded-full bg-tealDeep text-white text-xs font-semibold">Unduh Sertifikat (PNG)</button>
+              <button type="button" onclick="window.print()" class="px-5 py-2.5 rounded-full border border-borderSubtle bg-white text-xs font-semibold">Cetak / PDF</button>
+            </div>
+          </div>
+          <button type="button" id="pt-retry-new-btn" class="mt-5 px-6 py-2.5 rounded-full bg-pinkDeep text-white text-xs font-semibold">Coba Paket Soal Lainnya</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 11: CONTACT PERSON (KONSULTASI) -->
+    <section id="view-konsultasi" class="app-view hidden animate-panel">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-borderSubtle text-xs font-semibold text-charcoal hover:border-tealDeep hover:text-tealDeep transition-colors">
+          <i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda
+        </button>
+        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-tealDeep">Fitur 11 dari 11</span>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-borderSubtle p-5 sm:p-7 shadow-sm mb-8">
+        <div class="flex flex-col md:flex-row items-center gap-6">
+          <div class="w-full md:w-72 shrink-0 overflow-hidden rounded-xl border border-tealSoft/50 bg-canvas">
+            <img
+              src="assets/konsultasi-contact-person.png"
+              alt="Ilustrasi tim konsultan ber-headset dengan gelembung obrolan dan ikon telepon untuk layanan konsultasi"
+              class="w-full h-44 object-cover"
+              onerror="this.parentElement.innerHTML='<div class='h-44 flex flex-col items-center justify-center text-xs text-mutedText p-4 text-center'><i class='fa-solid fa-headset text-2xl text-tealDeep mb-2'></i>Simpan ilustrasi di <strong>assets/konsultasi-contact-person.png</strong></div>';"
+            />
+          </div>
+          <div class="space-y-2 text-center md:text-left">
+            <span class="inline-block px-3 py-1 rounded-full bg-tealBg text-tealDeep text-[10px] font-bold uppercase tracking-widest">
+              Layanan Ramah Keluarga
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal">Contact Person &amp; Konsultasi</h2>
+            <p class="text-sm text-mutedText leading-relaxed">
+              Hubungi bidan atau tenaga kesehatan kami langsung melalui WhatsApp untuk konsultasi rahasia, jadwal IVA/Pap smear, informasi vaksin HPV, atau diskusi peran suami (3A).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+        <article class="bg-white rounded-2xl border border-borderSubtle border-t-4 border-t-tealDeep p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-tealDeep mb-1">Administrasi &amp; Registrasi</div>
+            <h3 class="font-serif text-xl font-semibold text-charcoal">Amanda Putri</h3>
+            <p class="text-xs text-mutedText mb-4">Customer Care</p>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2 bg-canvas border border-borderSubtle rounded-xl px-3 py-2">
+              <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="font-semibold text-tealDeep hover:underline">+62 812-3456-7890</a>
+              <button type="button" class="copy-btn px-2.5 py-1 rounded-lg bg-pinkBg text-pinkDeep font-semibold hover:bg-pinkDeep hover:text-white transition-colors" data-copy="+6281234567890">Salin</button>
+            </div>
+            <a href="mailto:halo@togetherscreen.id" class="block text-mutedText hover:text-tealDeep truncate">
+              <i class="fa-regular fa-envelope mr-1.5"></i>halo@togetherscreen.id
+            </a>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-borderSubtle border-t-4 border-t-pinkDeep p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-pinkDeep mb-1">Kemitraan &amp; Sponsorship</div>
+            <h3 class="font-serif text-xl font-semibold text-charcoal">Rehan Pratama</h3>
+            <p class="text-xs text-mutedText mb-4">Partnership Manager</p>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2 bg-canvas border border-borderSubtle rounded-xl px-3 py-2">
+              <a href="https://wa.me/6282198765432" target="_blank" rel="noopener noreferrer" class="font-semibold text-tealDeep hover:underline">+62 821-9876-5432</a>
+              <button type="button" class="copy-btn px-2.5 py-1 rounded-lg bg-pinkBg text-pinkDeep font-semibold hover:bg-pinkDeep hover:text-white transition-colors" data-copy="+6282198765432">Salin</button>
+            </div>
+            <a href="mailto:partnership@togetherscreen.id" class="block text-mutedText hover:text-tealDeep truncate">
+              <i class="fa-regular fa-envelope mr-1.5"></i>partnership@togetherscreen.id
+            </a>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-2xl border border-borderSubtle border-t-4 border-t-charcoal p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-mutedText mb-1">Informasi Umum &amp; Media</div>
+            <h3 class="font-serif text-xl font-semibold text-charcoal">Sarah Amanda</h3>
+            <p class="text-xs text-mutedText mb-4">Public Relations</p>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="flex items-center justify-between gap-2 bg-canvas border border-borderSubtle rounded-xl px-3 py-2">
+              <a href="https://wa.me/6281355551234" target="_blank" rel="noopener noreferrer" class="font-semibold text-tealDeep hover:underline">+62 813-5555-1234</a>
+              <button type="button" class="copy-btn px-2.5 py-1 rounded-lg bg-pinkBg text-pinkDeep font-semibold hover:bg-pinkDeep hover:text-white transition-colors" data-copy="+6281355551234">Salin</button>
+            </div>
+            <a href="mailto:info@togetherscreen.id" class="block text-mutedText hover:text-tealDeep truncate">
+              <i class="fa-regular fa-envelope mr-1.5"></i>info@togetherscreen.id
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-borderSubtle p-6 sm:p-8 shadow-sm space-y-5">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-pinkDeep">Kanal Cepat</span>
+            <h3 class="font-serif text-2xl font-semibold text-charcoal mt-1">Jadwal &amp; Kontak Utama</h3>
+          </div>
+          <a href="https://wa.me/6281234567890?text=Halo%20TogetherScreen%2C%20saya%20ingin%20berkonsultasi%20mengenai%20deteksi%20dini%20kanker%20serviks." target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-xl bg-tealBg border border-tealSoft/50 hover:border-tealDeep transition-colors">
+            <div class="w-12 h-12 rounded-full bg-tealDeep text-white flex items-center justify-center text-xl shrink-0"><i class="fa-brands fa-whatsapp"></i></div>
+            <div>
+              <div class="text-sm font-bold text-charcoal">Chat WhatsApp Langsung</div>
+              <div class="text-xs text-mutedText">+62 812-3456-7890</div>
+            </div>
+          </a>
+          <div class="flex items-center gap-4 p-4 rounded-xl bg-canvas border border-borderSubtle">
+            <div class="w-11 h-11 rounded-full bg-pinkBg text-pinkDeep flex items-center justify-center text-lg shrink-0"><i class="fa-regular fa-clock"></i></div>
+            <div>
+              <div class="text-xs font-bold text-charcoal">Jadwal Layanan</div>
+              <div class="text-xs text-mutedText">Senin – Sabtu · 08.00 – 16.00 WIB</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-borderSubtle p-6 sm:p-8 shadow-sm">
+          <h3 class="font-serif text-2xl font-semibold text-charcoal mb-5">Kirim Pesan / Pertanyaan</h3>
+          <form id="consult-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="c-name" class="block text-xs font-semibold text-charcoal mb-1.5">Nama Lengkap</label>
+                <input type="text" id="c-name" required placeholder="Contoh: Ibu Rina / Bapak Budi" class="w-full px-4 py-2.5 rounded-xl border border-borderSubtle bg-canvas text-sm focus:outline-none focus:border-tealDeep" />
+              </div>
+              <div>
+                <label for="c-contact" class="block text-xs font-semibold text-charcoal mb-1.5">Nomor WhatsApp / Email</label>
+                <input type="text" id="c-contact" required placeholder="08xxxxxxxxxx" class="w-full px-4 py-2.5 rounded-xl border border-borderSubtle bg-canvas text-sm focus:outline-none focus:border-tealDeep" />
+              </div>
+            </div>
+            <div>
+              <label for="c-topic" class="block text-xs font-semibold text-charcoal mb-1.5">Topik Konsultasi</label>
+              <select id="c-topic" class="w-full px-4 py-2.5 rounded-xl border border-borderSubtle bg-canvas text-sm focus:outline-none focus:border-tealDeep">
+                <option value="Deteksi Dini (IVA / Pap Smear)">Deteksi Dini (IVA / Pap Smear)</option>
+                <option value="Vaksinasi HPV">Vaksinasi HPV</option>
+                <option value="Peran & Dukungan Suami (3A)">Peran &amp; Dukungan Suami (3A)</option>
+                <option value="Informasi Faskes Terdekat">Informasi Faskes Terdekat</option>
+              </select>
+            </div>
+            <div>
+              <label for="c-message" class="block text-xs font-semibold text-charcoal mb-1.5">Pesan Anda</label>
+              <textarea id="c-message" rows="4" required placeholder="Tuliskan pertanyaan Anda..." class="w-full px-4 py-2.5 rounded-xl border border-borderSubtle bg-canvas text-sm focus:outline-none focus:border-tealDeep resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-charcoal text-white text-sm font-semibold hover:bg-pinkDeep transition-colors">
+              Kirim Permintaan Konsultasi
+            </button>
+          </form>
+          <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 12: DAFTAR PUSTAKA -->
+    <section id="view-pustaka" class="app-view hidden animate-panel">
+      <div class="mb-6"><button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-borderSubtle text-xs font-semibold text-charcoal"><i class="fa-solid fa-arrow-left"></i> Kembali ke Beranda</button></div>
+      <div class="bg-white rounded-2xl border border-borderSubtle p-6 sm:p-10 shadow-sm space-y-3 text-xs sm:text-sm text-mutedText">
+        <h2 class="font-serif text-3xl font-semibold text-charcoal mb-2">Daftar Pustaka &amp; Referensi</h2>
+        <p>• Nadhiroh, A. M., &amp; Adyani, A. (2026). <em>Nursing Sciences Journal</em>, 10(2), 544–554.</p>
+        <p>• Kementerian Kesehatan RI (2023). <em>National Cervical Cancer Elimination Plan for Indonesia 2023–2030</em>.</p>
+        <p>• WHO (2024) &amp; GLOBOCAN (2023).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-borderSubtle py-6 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mutedText">
+      <div class="font-serif font-semibold text-charcoal">
+        TogetherScreen <span class="font-sans font-normal text-mutedText">— Dampingi Hari Ini, Lindungi Masa Depannya.</span>
+      </div>
+      <div>© 2026 TogetherScreen · Edukasi Kesehatan Berbasis Keluarga</div>
+    </div>
+  </footer>
+
+  <script>
+    function showToast(message, type = 'teal') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bg = type === 'pink' ? 'bg-pinkDeep' : 'bg-tealDeep';
+      el.className = `${bg} text-white px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium pointer-events-auto flex items-center gap-2 animate-panel`;
+      el.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${message}</span>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    const mobileMenu = document.getElementById('mobile-menu');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    function navigateTo(viewId) {
+      const eduVideo = document.getElementById('edu-video-player');
+      if (eduVideo && !eduVideo.paused) eduVideo.pause();
+      document.querySelectorAll('.app-view').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewId}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.remove('animate-panel');
+        void target.offsetWidth;
+        target.classList.add('animate-panel');
+      }
+      mobileMenu.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    window.navigateTo = navigateTo;
+
+    const featureCards = [
+      { id: 'kenali', num: '01', icon: 'fa-book-medical', img: 'assets/fitur-01-kenali.png', color: 'teal', title: 'Materi Kenali Kanker Serviks', desc: 'Animasi 3D, penyebab HPV 16 & 18 (99,7%), data GLOBOCAN, faktor risiko & gejala.' },
+      { id: 'deteksi', num: '02', icon: 'fa-microscope', img: 'assets/fitur-02-deteksi.png', color: 'pink', title: 'Deteksi Dini (IVA & Pap Smear)', desc: 'Panduan skrining IVA, Pap smear, tes HPV DNA, dan persiapan pemeriksaan.' },
+      { id: 'vaksin', num: '03', icon: 'fa-syringe', img: 'assets/fitur-03-vaksin.png', color: 'teal', title: 'Materi Vaksinasi HPV', desc: 'Program nasional sejak 2016, jadwal 2/3 dosis, keamanan & efektivitas.' },
+      { id: 'suami-peduli', num: '04', icon: 'fa-people-arrows', img: 'assets/fitur-04-suami-peduli.png', color: 'pink', title: 'Peran Pasangan (SUAMI PEDULI 3A)', desc: 'Konsep Ajak, Antar, Apresiasi berbasis bukti jurnal NSJ 2026 (PR = 7,1).' },
+      { id: 'mitos-fakta', num: '05', icon: 'fa-circle-question', img: 'assets/fitur-05-mitos-fakta.png', color: 'teal', title: 'Mitos atau Fakta (Kuis)', desc: 'Kuis interaktif satu per satu meluruskan miskonsepsi dengan skor otomatis.' },
+      { id: 'video-ai', num: '06', icon: 'fa-circle-play', img: 'assets/fitur-06-video.png', color: 'pink', title: 'Video Edukasi', desc: 'Tonton video singkat skrining IVA, Pap smear, tes HPV DNA, dan vaksinasi HPV.' },
+      { id: 'challenge', num: '07', icon: 'fa-heart-circle-check', img: 'assets/fitur-07-challenge.png', color: 'teal', title: 'Couple Challenge Ibu & Bapak', desc: 'Tantangan interaktif 7 hari satu per satu dengan 2 paket tantangan.' },
+      { id: 'faskes', num: '08', icon: 'fa-hospital', img: 'assets/fitur-08-faskes.png', color: 'pink', title: 'Faskes yang Bisa Diakses', desc: 'Direktori pencarian Puskesmas Jagir Surabaya & layanan kesehatan lainnya.' },
+      { id: 'kalender', num: '09', icon: 'fa-calendar-days', img: 'assets/fitur-09-kalender.png', color: 'teal', title: 'Kalender Reproduksi & Berita', desc: 'Kalkulator siklus haid, pengingat skrining IVA & tautan resmi Kemenkes/WHO.' },
+      { id: 'posttest', num: '10', icon: 'fa-file-signature', img: 'assets/fitur-10-posttest.png', color: 'pink', title: 'Posttest & Sertifikat Digital', desc: 'Evaluasi satu per satu (Paket A & B) & sertifikat kelulusan otomatis (skor ≥ 60).' },
+      { id: 'konsultasi', num: '11', icon: 'fa-comments', img: 'assets/konsultasi-contact-person.png', color: 'teal', title: 'Contact Person / Konsultasi', desc: 'Konsultasi langsung dengan bidan atau tenaga kesehatan via WhatsApp.' }
+    ];
+
+    const fGrid = document.getElementById('features-grid');
+    featureCards.forEach(c => {
+      const isPink = c.color === 'pink';
+      const borderHover = isPink ? 'hover:border-pinkSoft' : 'hover:border-tealSoft';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.onclick = () => navigateTo(c.id);
+      btn.className = `group text-left bg-white/95 backdrop-blur-sm rounded-2xl border border-borderSubtle overflow-hidden shadow-sm transition-all ${borderHover} hover:-translate-y-0.5 flex flex-col justify-between`;
+      btn.innerHTML = `
+        <div>
+          <div class="relative h-40 w-full overflow-hidden bg-canvas border-b border-borderSubtle/60">
+            <img src="${c.img}" alt="${c.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur text-[10px] font-bold tracking-widest text-mutedText shadow-sm">${c.num}</span>
+          </div>
+          <div class="p-5 pb-0">
+            <h3 class="font-serif text-lg font-semibold text-charcoal mb-1.5 group-hover:text-tealDeep transition-colors">${c.title}</h3>
+            <p class="text-xs text-mutedText leading-relaxed">${c.desc}</p>
+          </div>
+        </div>
+        <div class="p-5 pt-3">
+          <div class="pt-3 border-t border-borderSubtle/70 text-[11px] font-semibold ${isPink ? 'text-pinkDeep' : 'text-tealDeep'} flex items-center gap-1.5">
+            Buka Fitur <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+          </div>
+        </div>
+      `;
+      fGrid.appendChild(btn);
+    });
+
+    // Checklist Suami Peduli 3A
+    const a3Checks = document.querySelectorAll('.a3-check');
+    const a3Badge = document.getElementById('a3-progress-badge');
+    a3Checks.forEach(chk => {
+      chk.addEventListener('change', () => {
+        const done = Array.from(a3Checks).filter(el => el.checked).length;
+        a3Badge.textContent = `${done} / ${a3Checks.length} Terpenuhi`;
+      });
+    });
+
+    // Salin kontak
+    document.querySelectorAll('#view-konsultasi .copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const value = btn.dataset.copy;
+        const status = document.getElementById('copy-status');
+        try {
+          await navigator.clipboard.writeText(value);
+          const prev = btn.textContent;
+          btn.textContent = 'Tersalin';
+          if (status) status.textContent = `Nomor ${value} berhasil disalin.`;
+          showToast(`Nomor ${value} disalin ke papan klip.`);
+          setTimeout(() => { btn.textContent = prev; }, 1800);
+        } catch {
+          if (status) status.textContent = `Salin manual nomor ${value}.`;
+          showToast(`Salin manual: ${value}`, 'pink');
+        }
+      });
+    });
+
+    // ==================== FITUR 5: MITOS ATAU FAKTA ====================
+    const mythFactQuestions = [
+      { q: "Kanker serviks selalu disebabkan oleh keturunan keluarga.", answer: false, tag: "Mitos", exp: "Faktanya, >99% kasus kanker serviks dipicu infeksi persisten Human Papillomavirus (HPV) risiko tinggi (terutama tipe 16 & 18), bukan faktor genetik semata." },
+      { q: "Tes IVA (Inspeksi Visual Asam Asetat) dapat mendeteksi lesi prakanker lebih awal.", answer: true, tag: "Fakta", exp: "Tes IVA membantu melihat perubahan sel serviks secara langsung dan hasilnya cepat sehingga bisa segera ditindaklanjuti." },
+      { q: "Perempuan yang sudah menikah atau aktif secara seksual tidak perlu vaksin HPV.", answer: false, tag: "Mitos", exp: "Vaksin HPV tetap bermanfaat bagi perempuan yang sudah menikah/aktif seksual untuk perlindungan terhadap tipe HPV yang belum terpapar." },
+      { q: "Suami berperan penting dalam keberhasilan skrining istri (konsep 3A: Ajak, Antar, Apresiasi).", answer: true, tag: "Fakta", exp: "Dukungan emosional dan logistik pasangan meningkatkan kepatuhan deteksi dini dan mengurangi rasa cemas." },
+      { q: "Perempuan yang sudah divaksin HPV tidak perlu lagi melakukan IVA atau Pap smear.", answer: false, tag: "Mitos", exp: "Vaksinasi tidak mencakup 100% seluruh subtipe HPV, sehingga skrining rutin tetap dianjurkan sesuai usia/pedoman." },
+      { q: "Kanker serviks pada stadium awal sering kali tidak menimbulkan gejala nyeri.", answer: true, tag: "Fakta", exp: "Karena itu skrining berkala sangat penting meski merasa sehat." }
+    ];
+
+    let mfIndex = 0;
+    const mfAnswers = Array(mythFactQuestions.length).fill(null);
+
+    function renderMythFact() {
+      const item = mythFactQuestions[mfIndex];
+      const total = mythFactQuestions.length;
+      const answeredCount = mfAnswers.filter(v => v !== null).length;
+      const score = mfAnswers.reduce((acc, v, i) => acc + (v === mythFactQuestions[i].answer ? 1 : 0), 0);
+
+      document.getElementById('myth-fact-score-badge').textContent = `Skor: ${score} / ${total}`;
+      document.getElementById('mf-progress-label').textContent = `Pertanyaan ${mfIndex + 1} dari ${total}`;
+      const pct = Math.round((answeredCount / total) * 100);
+      document.getElementById('mf-percent-label').textContent = `${pct}% selesai`;
+      document.getElementById('mf-progress-bar').style.width = `${pct}%`;
+
+      const userAns = mfAnswers[mfIndex];
+      const container = document.getElementById('mf-card-container');
+      const isCorrect = userAns === item.answer;
+
+      container.innerHTML = `
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-borderSubtle text-[11px] font-bold uppercase tracking-widest text-mutedText">
+            Pernyataan #${mfIndex + 1}
+          </div>
+          <p class="font-serif text-xl sm:text-2xl font-semibold text-charcoal leading-snug max-w-xl mx-auto">“${item.q}”</p>
+        </div>
+        <div class="mt-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button type="button" onclick="answerMythFact(false)" class="px-6 py-3 rounded-xl text-sm font-semibold border transition-all ${userAns === false ? 'bg-pinkDeep text-white border-pinkDeep shadow-sm' : 'bg-white text-charcoal border-borderSubtle hover:border-pinkSoft'}">Mitos</button>
+            <button type="button" onclick="answerMythFact(true)" class="px-6 py-3 rounded-xl text-sm font-semibold border transition-all ${userAns === true ? 'bg-tealDeep text-white border-tealDeep shadow-sm' : 'bg-white text-charcoal border-borderSubtle hover:border-tealSoft'}">Fakta</button>
+          </div>
+          ${userAns !== null ? `
+            <div class="rounded-xl p-4 text-left text-xs sm:text-sm border ${isCorrect ? 'bg-tealBg border-tealSoft/60 text-charcoal' : 'bg-pinkBg border-pinkSoft/60 text-charcoal'}">
+              <div class="font-bold mb-1 ${isCorrect ? 'text-tealDeep' : 'text-pinkDeep'}">${isCorrect ? '✓ Jawaban Tepat!' : '✕ Kurang Tepat'} — Ini adalah <u>${item.tag}</u></div>
+              <p class="text-mutedText leading-relaxed">${item.exp}</p>
+            </div>
+          ` : `<p class="text-xs text-mutedText">Pilih <strong>Mitos</strong> atau <strong>Fakta</strong> untuk melihat penjelasan.</p>`}
+        </div>
+      `;
+
+      document.getElementById('mf-prev-btn').disabled = mfIndex === 0;
+      const nextBtn = document.getElementById('mf-next-btn');
+      nextBtn.innerHTML = mfIndex === total - 1 ? 'Selesai <i class="fa-solid fa-check ml-1"></i>' : 'Lanjut <i class="fa-solid fa-arrow-right ml-1"></i>';
+    }
+
+    function answerMythFact(val) { mfAnswers[mfIndex] = val; renderMythFact(); }
+    window.answerMythFact = answerMythFact;
+    document.getElementById('mf-prev-btn').addEventListener('click', () => { if (mfIndex > 0) { mfIndex--; renderMythFact(); } });
+    document.getElementById('mf-next-btn').addEventListener('click', () => {
+      if (mfIndex < mythFactQuestions.length - 1) { mfIndex++; renderMythFact(); }
+      else {
+        const score = mfAnswers.reduce((acc, v, i) => acc + (v === mythFactQuestions[i].answer ? 1 : 0), 0);
+        showToast(`Kuis selesai! Skor Anda: ${score} dari ${mythFactQuestions.length}.`);
+      }
+    });
+    document.getElementById('reset-mf-btn').addEventListener('click', () => { mfAnswers.fill(null); mfIndex = 0; renderMythFact(); showToast('Kuis Mitos atau Fakta direset.'); });
+
+    // ==================== FITUR 7: COUPLE CHALLENGE ====================
+    const challengeSets = [
+      {
+        label: "Paket 1: Komunikasi & Aksi Awal",
+        items: [
+          { day: 1, title: "Diskusi 15 Menit Tanpa Gangguan", desc: "Bahas bersama arti deteksi dini IVA/Pap smear dan hilangkan rasa takut atau malu." },
+          { day: 2, title: "Cek Jadwal Puskesmas Terdekat", desc: "Catat jam buka layanan IVA di Puskesmas Jagir Surabaya atau faskes terdekat." },
+          { day: 3, title: "Pesan Pengingat di Kalender", desc: "Atur pengingat siklus haid dan waktu terbaik skrining di ponsel berdua." },
+          { day: 4, title: "Ajak & Sepakati Tanggal (A)", desc: "Suami mengajak dengan empati dan menyepakati hari pemeriksaan." },
+          { day: 5, title: "Siapkan Dokumen & Transportasi", desc: "Siapkan KTP/BPJS serta rencana rute berangkat bersama." },
+          { day: 6, title: "Antar ke Faskes (A)", desc: "Suami mendampingi saat registrasi dan menunggu di ruang tunggu." },
+          { day: 7, title: "Apresiasi & Refleksi (A)", desc: "Beri apresiasi tulus dan rencanakan pemeriksaan lanjutan sesuai anjuran." }
+        ]
+      },
+      {
+        label: "Paket 2: Proteksi Jangka Panjang",
+        items: [
+          { day: 1, title: "Review Materi Vaksin HPV", desc: "Baca jadwal vaksinasi HPV dan diskusikan untuk keluarga." },
+          { day: 2, title: "Kuis Mitos vs Fakta Bareng", desc: "Selesaikan kuis di Fitur 5 dan bahas satu fakta baru." },
+          { day: 3, title: "Cek Riwayat Skrining", desc: "Pastikan catatan hasil pemeriksaan sebelumnya tersimpan rapi." },
+          { day: 4, title: "Pola Hidup Sehat Bersama", desc: "Kurangi paparan asap rokok dan atur waktu tidur berkualitas." },
+          { day: 5, title: "Tanya Bidan via WhatsApp", desc: "Gunakan Fitur 11 untuk menanyakan hal yang masih mengganjal." },
+          { day: 6, title: "Edukasi Keluarga Terdekat", desc: "Bagikan informasi skrining secara santun kepada kerabat." },
+          { day: 7, title: "Komitmen Tahunan", desc: "Tetapkan target evaluasi kesehatan reproduksi tahun depan." }
+        ]
+      }
+    ];
+
+    let chSetIdx = 0, chDayIdx = 0, chCompleted = [new Set(), new Set()];
+    function renderChallenge() {
+      const setObj = challengeSets[chSetIdx], item = setObj.items[chDayIdx], doneSet = chCompleted[chSetIdx], isDone = doneSet.has(chDayIdx);
+      document.getElementById('ch-set-label').textContent = setObj.label;
+      document.getElementById('challenge-count').textContent = doneSet.size;
+      document.getElementById('ch-progress-label').textContent = `Hari ${chDayIdx + 1} dari ${setObj.items.length}`;
+      const pct = Math.round((doneSet.size / setObj.items.length) * 100);
+      document.getElementById('ch-percent-label').textContent = `${pct}% selesai`;
+      document.getElementById('challenge-bar').style.width = `${pct}%`;
+      document.getElementById('ch-card-container').innerHTML = `
+        <div class="space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-pinkBg text-pinkDeep text-[11px] font-bold uppercase tracking-widest">Hari ke-${item.day} · 3A Support</span>
+          <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">${item.title}</h3>
+          <p class="text-sm text-mutedText leading-relaxed max-w-lg mx-auto">${item.desc}</p>
+        </div>
+        <div class="mt-6">
+          <button type="button" onclick="toggleChallengeDone()" class="px-6 py-3 rounded-full text-xs sm:text-sm font-semibold transition-all ${isDone ? 'bg-tealDeep text-white shadow-sm' : 'bg-white text-charcoal border border-borderSubtle hover:border-tealDeep hover:text-tealDeep'}">
+            <i class="fa-solid ${isDone ? 'fa-circle-check' : 'fa-check'} mr-1.5"></i>${isDone ? 'Tantangan Hari Ini Selesai' : 'Tandai Selesai'}
+          </button>
+        </div>
+      `;
+      document.getElementById('ch-prev-btn').disabled = chDayIdx === 0;
+      document.getElementById('ch-next-btn').disabled = chDayIdx === setObj.items.length - 1;
+    }
+    function toggleChallengeDone() {
+      const doneSet = chCompleted[chSetIdx];
+      if (doneSet.has(chDayIdx)) doneSet.delete(chDayIdx);
+      else { doneSet.add(chDayIdx); showToast(`Hari ke-${chDayIdx + 1} ditandai selesai!`); }
+      renderChallenge();
+    }
+    window.toggleChallengeDone = toggleChallengeDone;
+    document.getElementById('ch-prev-btn').addEventListener('click', () => { if (chDayIdx > 0) { chDayIdx--; renderChallenge(); } });
+    document.getElementById('ch-next-btn').addEventListener('click', () => { if (chDayIdx < challengeSets[chSetIdx].items.length - 1) { chDayIdx++; renderChallenge(); } });
+    document.getElementById('ch-shuffle-btn').addEventListener('click', () => {
+      chSetIdx = (chSetIdx + 1) % challengeSets.length; chDayIdx = 0; chCompleted[chSetIdx].clear(); renderChallenge();
+      showToast(`Beralih ke ${challengeSets[chSetIdx].label}.`);
+    });
+
+    // ==================== FITUR 8: FASKES ====================
+    const faskesData = [
+      { name: "Puskesmas Jagir Surabaya", region: "Surabaya", services: "Tes IVA, Konseling Reproduksi, Edukasi Keluarga", address: "Jl. Jagir Wonokromo No. 120, Surabaya" },
+      { name: "Puskesmas Pacar Keling", region: "Surabaya", services: "Skrining IVA, Pelayanan KIA & KB", address: "Jl. Jolotundo Baru No. 3, Surabaya" },
+      { name: "Puskesmas Pandanaran", region: "Semarang", services: "Deteksi Dini IVA & Konsultasi Kesehatan Ibu", address: "Jl. Pandanaran No. 79, Semarang" },
+      { name: "Layanan Rujukan JKN / BPJS Kesehatan", region: "Nasional", services: "Informasi FKTP & FKRTL Terdekat", address: "Call Center 165 / Aplikasi Mobile JKN" }
+    ];
+    const faskesGrid = document.getElementById('faskes-grid');
+    const faskesSearch = document.getElementById('faskes-search');
+    const faskesRegion = document.getElementById('faskes-region');
+    function renderFaskes() {
+      const q = (faskesSearch.value || '').toLowerCase().trim();
+      const reg = faskesRegion.value;
+      const filtered = faskesData.filter(f => (reg === 'all' || f.region === reg) && (!q || `${f.name} ${f.services} ${f.address}`.toLowerCase().includes(q)));
+      faskesGrid.innerHTML = filtered.length ? filtered.map(f => `
+        <article class="rounded-2xl border border-borderSubtle bg-canvas p-5 space-y-2">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-tealBg text-tealDeep text-[10px] font-bold uppercase tracking-wider">${f.region}</span>
+          <h3 class="font-serif text-lg font-semibold text-charcoal">${f.name}</h3>
+          <p class="text-xs text-mutedText">${f.services}</p>
+          <p class="text-[11px] text-charcoal pt-1"><i class="fa-solid fa-location-dot text-pinkDeep mr-1"></i>${f.address}</p>
+        </article>
+      `).join('') : '<p class="text-sm text-mutedText col-span-full">Tidak ada faskes yang cocok dengan pencarian.</p>';
+    }
+    faskesSearch.addEventListener('input', renderFaskes);
+    faskesRegion.addEventListener('change', renderFaskes);
+
+    // ==================== FITUR 9: KALENDER REPRODUKSI ====================
+    document.getElementById('cycle-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const hphtVal = document.getElementById('hpht-date').value;
+      const len = Math.max(21, Math.min(35, parseInt(document.getElementById('cycle-length').value || '28', 10)));
+      if (!hphtVal) return;
+      const hpht = new Date(hphtVal + 'T00:00:00');
+      const nextPeriod = new Date(hpht); nextPeriod.setDate(nextPeriod.getDate() + len);
+      const ovul = new Date(nextPeriod); ovul.setDate(ovul.getDate() - 14);
+      const fertileStart = new Date(ovul); fertileStart.setDate(fertileStart.getDate() - 2);
+      const fertileEnd = new Date(ovul); fertileEnd.setDate(fertileEnd.getDate() + 2);
+      const screenStart = new Date(hpht); screenStart.setDate(screenStart.getDate() + 9);
+      const screenEnd = new Date(nextPeriod); screenEnd.setDate(screenEnd.getDate() - 3);
+      const fmt = d => d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+      document.getElementById('res-next-period').textContent = fmt(nextPeriod);
+      document.getElementById('res-fertile').textContent = `${fmt(fertileStart)} – ${fmt(fertileEnd)}`;
+      document.getElementById('res-screening').textContent = screenStart <= screenEnd ? `${fmt(screenStart)} – ${fmt(screenEnd)} (di luar masa haid)` : 'Konsultasikan jadwal dengan bidan';
+      document.getElementById('cycle-result').classList.remove('hidden');
+    });
+
+    // ==================== FITUR 10: POSTTEST & SERTIFIKAT ====================
+    const posttestSets = [
+      {
+        label: "Paket Soal A",
+        questions: [
+          { q: "Virus apa yang paling sering menyebabkan kanker serviks?", opts: ["HPV risiko tinggi (16 & 18)", "Virus influenza musiman", "Hepatitis B", "Rotavirus"], ans: 0 },
+          { q: "Metode deteksi dini yang umum dilakukan di Puskesmas dengan hasil cepat adalah...", opts: ["Tes IVA", "Rontgen thorax", "EKG", "Spirometri"], ans: 0 },
+          { q: "Singkatan SUAMI PEDULI 3A dalam pendampingan skrining adalah...", opts: ["Ajak, Antar, Apresiasi", "Awasi, Atur, Absen", "Abaikan, Antar, Arsip", "Ajak, Angkat, Amati"], ans: 0 },
+          { q: "Apakah vaksinasi HPV menggantikan kebutuhan skrining rutin selamanya?", opts: ["Tidak, skrining tetap dianjurkan", "Ya, tidak perlu skrining lagi", "Hanya untuk laki-laki", "Hanya sekali seumur hidup tanpa cek"], ans: 0 },
+          { q: "Nilai kelulusan sertifikat digital pada posttest ini adalah...", opts: ["Skor ≥ 60", "Skor ≥ 95", "Skor ≥ 85", "Tidak ada batas skor"], ans: 0 }
+        ]
+      },
+      {
+        label: "Paket Soal B",
+        questions: [
+          { q: "Waktu terbaik melakukan pemeriksaan IVA atau Pap smear adalah...", opts: ["Saat tidak sedang haid (selesai haid)", "Saat perdarahan haid deras", "Saat demam tinggi", "Tanpa memperhatikan siklus"], ans: 0 },
+          { q: "Manfaat utama deteksi dini lesi prakanker adalah...", opts: ["Dapat ditangani sebelum menjadi kanker", "Menyembuhkan flu", "Mengganti imunisasi dasar", "Menurunkan tekanan darah"], ans: 0 },
+          { q: "Bentuk dukungan emosional suami saat istri akan skrining meliputi...", opts: ["Mendengarkan cemas & menemani", "Menyalahkan bila takut", "Menunda tanpa batas", "Membiarkan sendiri"], ans: 0 },
+          { q: "Program vaksinasi HPV nasional di Indonesia bertujuan untuk...", opts: ["Menurunkan angka kejadian kanker serviks", "Mengobati infeksi bakteri kulit", "Mencegah malaria", "Mengganti KB"], ans: 0 },
+          { q: "Jika hasil skrining memerlukan rujukan, langkah terbaik adalah...", opts: ["Mengikuti arahan tenaga kesehatan", "Menghentikan kontrol", "Menggunakan ramuan tanpa izin", "Mengabaikan surat rujukan"], ans: 0 }
+        ]
+      }
+    ];
+
+    let ptSetIdx = 0, ptQIdx = 0, ptAnswers = Array(5).fill(null);
+    function renderPosttest() {
+      const setObj = posttestSets[ptSetIdx], total = setObj.questions.length, qObj = setObj.questions[ptQIdx], answeredCount = ptAnswers.filter(v => v !== null).length;
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('pt-card-container').classList.remove('hidden');
+      document.getElementById('pt-nav-row').classList.remove('hidden');
+      document.getElementById('pt-progress-wrap').classList.remove('hidden');
+      document.getElementById('pt-set-label').textContent = setObj.label;
+      document.getElementById('pt-answered-badge').textContent = `${answeredCount} / ${total} Terjawab`;
+      document.getElementById('pt-progress-bar').style.width = `${Math.round(((ptQIdx + 1) / total) * 100)}%`;
+      document.getElementById('pt-card-container').innerHTML = `
+        <div class="space-y-4">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-mutedText">Soal ${ptQIdx + 1} dari ${total}</div>
+          <h3 class="font-serif text-lg sm:text-xl font-semibold text-charcoal leading-snug">${qObj.q}</h3>
+          <div class="space-y-2.5 pt-2">
+            ${qObj.opts.map((opt, idx) => {
+              const selected = ptAnswers[ptQIdx] === idx;
+              return `<button type="button" onclick="selectPosttestOption(${idx})" class="w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm font-medium transition-all ${selected ? 'bg-tealBg border-tealDeep text-charcoal font-semibold' : 'bg-white border-borderSubtle text-charcoal hover:border-tealSoft'}"><span class="inline-block w-6 font-bold ${selected ? 'text-tealDeep' : 'text-mutedText'}">${String.fromCharCode(65 + idx)}.</span> ${opt}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('pt-prev-btn').disabled = ptQIdx === 0;
+      document.getElementById('pt-next-btn').innerHTML = ptQIdx === total - 1 ? 'Kirim Jawaban <i class="fa-solid fa-paper-plane ml-1"></i>' : 'Lanjut <i class="fa-solid fa-arrow-right ml-1"></i>';
+    }
+    function selectPosttestOption(idx) { ptAnswers[ptQIdx] = idx; renderPosttest(); }
+    window.selectPosttestOption = selectPosttestOption;
+    function finishPosttest() {
+      const setObj = posttestSets[ptSetIdx];
+      let correct = 0;
+      setObj.questions.forEach((q, i) => { if (ptAnswers[i] === q.ans) correct++; });
+      const score = Math.round((correct / setObj.questions.length) * 100);
+      document.getElementById('pt-card-container').classList.add('hidden');
+      document.getElementById('pt-nav-row').classList.add('hidden');
+      document.getElementById('pt-progress-wrap').classList.add('hidden');
+      const resultBox = document.getElementById('quiz-result');
+      resultBox.classList.remove('hidden');
+      document.getElementById('quiz-score-text').textContent = `${score} / 100`;
+      const certBox = document.getElementById('quiz-certificate');
+      if (score >= 60) {
+        document.getElementById('quiz-feedback-msg').textContent = `Selamat! Anda lulus (${correct}/${setObj.questions.length} benar). Sertifikat digital tersedia di bawah.`;
+        certBox.classList.remove('hidden');
+        document.getElementById('cert-score-val').textContent = score;
+        document.getElementById('cert-date-val').textContent = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      } else {
+        document.getElementById('quiz-feedback-msg').textContent = `Skor Anda belum mencapai batas kelulusan (minimal 60). Silakan coba paket soal lain atau ulangi.`;
+        certBox.classList.add('hidden');
+      }
+    }
+    function downloadCertificate() {
+      const name = (document.getElementById('cert-name-input').value || 'Peserta TogetherScreen').trim();
+      const score = document.getElementById('cert-score-val').textContent || '0';
+      const dateStr = document.getElementById('cert-date-val').textContent || '';
+      const canvas = document.createElement('canvas'); canvas.width = 1200; canvas.height = 800;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FAF9F6'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#5BA8A0'; ctx.lineWidth = 10; ctx.strokeRect(40, 40, canvas.width - 80, canvas.height - 80);
+      ctx.strokeStyle = '#E07A96'; ctx.lineWidth = 2; ctx.strokeRect(60, 60, canvas.width - 120, canvas.height - 120);
+      ctx.fillStyle = '#5BA8A0'; ctx.font = 'bold 22px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('SERTIFIKAT KELULUSAN EDUKASI', 600, 180);
+      ctx.fillStyle = '#222222'; ctx.font = 'bold 54px "Playfair Display", Georgia, serif'; ctx.fillText('TogetherScreen', 600, 255);
+      ctx.fillStyle = '#5A5854'; ctx.font = '24px "Plus Jakarta Sans", sans-serif'; ctx.fillText('Diberikan kepada:', 600, 345);
+      ctx.fillStyle = '#D46A87'; ctx.font = 'bold 48px "Playfair Display", Georgia, serif'; ctx.fillText(name, 600, 420);
+      ctx.fillStyle = '#222222'; ctx.font = '24px "Plus Jakarta Sans", sans-serif'; ctx.fillText(`Atas penyelesaian Posttest Pencegahan Kanker Serviks dengan skor ${score}/100`, 600, 505);
+      ctx.fillStyle = '#5A5854'; ctx.font = '20px "Plus Jakarta Sans", sans-serif'; ctx.fillText(dateStr, 600, 610);
+      const link = document.createElement('a'); link.download = `Sertifikat-TogetherScreen-${name.replace(/\s+/g, '-')}.png`; link.href = canvas.toDataURL('image/png'); link.click();
+      showToast('Sertifikat PNG berhasil diunduh.');
+    }
+    window.downloadCertificate = downloadCertificate;
+    document.getElementById('pt-prev-btn').addEventListener('click', () => { if (ptQIdx > 0) { ptQIdx--; renderPosttest(); } });
+    document.getElementById('pt-next-btn').addEventListener('click', () => {
+      const total = posttestSets[ptSetIdx].questions.length;
+      if (ptQIdx < total - 1) { ptQIdx++; renderPosttest(); } else { finishPosttest(); }
+    });
+    function switchPosttestSet() {
+      ptSetIdx = (ptSetIdx + 1) % posttestSets.length; ptQIdx = 0; ptAnswers = Array(posttestSets[ptSetIdx].questions.length).fill(null); renderPosttest();
+      showToast(`Beralih ke ${posttestSets[ptSetIdx].label}.`);
+    }
+    document.getElementById('pt-reset-btn').addEventListener('click', switchPosttestSet);
+    document.getElementById('pt-retry-new-btn').addEventListener('click', switchPosttestSet);
+
+    renderMythFact();
+    renderChallenge();
+    renderFaskes();
+    renderPosttest();
+
+    document.getElementById('consult-form').addEventListener('submit', e => {
+      e.preventDefault(); e.target.reset();
+      showToast('Terima kasih! Pesan konsultasi Anda telah kami terima.');
+    });
+  </script>
+</body>
+</html>
